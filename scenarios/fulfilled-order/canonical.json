@@ -1,0 +1,18 @@
+{
+  "id": "fulfilled-order",
+  "synthetic": true,
+  "referenceTime": "2026-10-15T09:00:00Z",
+  "completionTime": "2026-10-15T11:30:00Z",
+  "party": { "id": "party-001", "givenName": "Example", "familyName": "Subscriber" },
+  "customer": { "id": "customer-001", "name": "Example Fiber Household", "partyId": "party-001" },
+  "offering": { "id": "product-offering-001", "name": "Example Fiber 500" },
+  "product": { "id": "product-001", "name": "Example Fiber Subscription", "customerId": "customer-001", "offeringId": "product-offering-001", "serviceId": "service-001" },
+  "service": { "id": "service-001", "name": "Example Home Fiber", "resourceId": "resource-001" },
+  "productOrder": {
+    "id": "product-order-001",
+    "description": "Synthetic fulfilled order for Example Fiber 500",
+    "customerId": "customer-001",
+    "offeringId": "product-offering-001",
+    "productId": "product-001"
+  }
+}

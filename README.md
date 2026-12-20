@@ -19,7 +19,7 @@ The pinned inventory is the directory snapshot from **2026-10-22**.
 | Passing HTTP operations | 2,532 |
 | Schema-validated response bodies | 1,863 |
 | Bodyless responses checked for status semantics | 669 |
-| Seeded API/version projections | 14 |
+| Seeded API/version projections | 16 |
 | Blocked source pairs | 50 |
 
 Every locked contract must pass verification. The [source gaps](catalog/source-gaps.json) explain missing contracts and license issues. A directory listing alone is not implemented support. Contract mocks do not imply TM Forum certification or complete business behavior.
@@ -58,7 +58,7 @@ The seeded customer response includes:
 }
 ```
 
-The full response links to the fictional party record. Follow `/scenarios/support-fiber-outage` to explore the customer, product, service, resource, ticket, and restoration order. Original [retrieval documents](scenarios/support-fiber-outage/documents/outage-playbook.md) provide synthetic outage facts for RAG demos.
+The full response links to the fictional party record. Follow `/scenarios/fulfilled-order` for the completed product order and `/scenarios/support-fiber-outage` for the later customer, product, service, resource, ticket, and restoration-order graph. Original [retrieval documents](scenarios/support-fiber-outage/documents/outage-playbook.md) and [order documents](scenarios/fulfilled-order/documents/order-walkthrough.md) provide synthetic facts for RAG demos.
 
 Wrangler requires a supported OS. On older systems, use `npm run dev:node` for the Node preview of the same Hono Fetch handler. See [testing](docs/testing.md) for the actual workerd runtime check.
 

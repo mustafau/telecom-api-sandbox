@@ -4,7 +4,7 @@ This is the maintained list of remaining work from the [original proposal](desig
 
 ## Current baseline
 
-The 2026-10-22 inventory contains 104 APIs and 159 major-version pairs. The current implementation verifies 109 licensed, pinned contracts and all 2,532 of their operations, with 14 seeded read projections for the fiber-outage scenario. Public mutations return immutable fixtures. Local workerd verification passes. A preview Worker is hosted at [telecom-api-sandbox.mustafaulu.workers.dev](https://telecom-api-sandbox.mustafaulu.workers.dev/docs/); production CPU acceptance remains pending.
+The 2026-10-22 inventory contains 104 APIs and 159 major-version pairs. The current implementation verifies 109 licensed, pinned contracts and all 2,532 of their operations, with 16 seeded API/version pairs across the fiber-outage and fulfilled-order scenarios. Public mutations return immutable fixtures. Local workerd verification passes. A preview Worker is hosted at [telecom-api-sandbox.mustafaulu.workers.dev](https://telecom-api-sandbox.mustafaulu.workers.dev/docs/); production CPU acceptance remains pending.
 
 ## Next priorities
 
@@ -20,11 +20,10 @@ The 159-contract goal is complete only when all target pairs have verified sourc
 
 - Preview deployment is live at `https://telecom-api-sandbox.mustafaulu.workers.dev` after a rebuild with that `PUBLIC_ORIGIN`. Hosted API, explorer, coverage, and scenario links have been smoke-checked.
 - Continue the [maintainer checklist](maintaining.md) repository protections where not already enabled.
-- Measure production CPU under representative traffic and confirm hosting limits before claiming production free-tier acceptance. Local bundle and asset measurements already exist; Worker observability is enabled for that measurement.
+- Measure production CPU under representative traffic and confirm hosting limits before claiming production free-tier acceptance. Local bundle and asset measurements already exist; Worker observability is enabled for that measurement. Hosted wall-clock timings from this network are not Cloudflare CPU.
 
 ### Expand useful read behavior
 
-- Add the proposed fulfilled-order scenario and a walkthrough of linked API calls and retrieval documents.
 - Add version-specific projections where verified contracts support them, preserving schema validation and cross-API link checks.
 - Extend query behavior beyond declared `offset`/`limit` pagination only with documented semantics and tests. Unsupported queries remain explicit errors until implemented.
 

@@ -62,14 +62,17 @@ test('example paths use published seeded ids and generic ids otherwise', () => {
 });
 
 test('seeded explorer examples retrieve the published record', async () => {
-  const scenario = await json('public/scenarios/support-fiber-outage.json');
+  const index = await json('public/scenarios/index.json');
+  const projections = (
+    await Promise.all(index.map((item: any) => json(`public${item.href}.json`)))
+  ).flatMap((scenario: any) => scenario.projections ?? []);
   const manifest = await json('generated/manifest.json');
   const details = manifest.filter(
     (op: any) => op.seeded && op.method === 'GET' && op.pathTemplate.includes('{'),
   );
   assert.ok(details.length >= 8);
   for (const op of details) {
-    const id = exampleId(op, scenario.projections);
+    const id = exampleId(op, projections);
     assert.notEqual(id, GENERIC_EXAMPLE_ID, op.pathTemplate);
     const url = `https://sandbox.invalid${examplePath(op.pathTemplate, id)}`;
     const response = await app.request(url, { method: 'GET' }, { ASSETS });

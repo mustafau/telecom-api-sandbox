@@ -50,6 +50,7 @@ const endpoints = [
   '/docs/style.css',
   '/catalog/TMF629/v5/openapi.json',
   '/scenarios/support-fiber-outage',
+  '/scenarios/fulfilled-order',
   '/third-party-notices.txt',
 ];
 for (const path of endpoints) {

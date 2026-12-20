@@ -92,31 +92,35 @@ test('missing v5 contexts become distinct API-specific hubs and preserve v5 resp
   );
 });
 test('seeded collections, details, and cross-contract links agree', async () => {
-  const scenario = await json('public/scenarios/support-fiber-outage.json');
-  assert(scenario.projections.length >= 8);
-  for (const projection of scenario.projections) {
-    const list = (await (
-      await app.request(`http://localhost:8787${projection.collection}`, {}, { ASSETS })
-    ).json()) as any[];
-    const response = await app.request(projection.href, {}, { ASSETS });
-    assert.equal(response.status, 200);
-    const detail: any = await response.json();
-    assert.equal(detail.id, projection.id);
-    assert.deepEqual(
-      list.find((item) => item.id === projection.id),
-      detail,
-    );
-    const absent = await app.request(
-      projection.href.replace(projection.id, 'unknown-record'),
-      {},
-      { ASSETS },
-    );
-    assert.equal(absent.status, 404);
-    for (const link of projection.links) {
-      const target = await app.request(link, {}, { ASSETS });
-      assert.equal(target.status, 200, link);
-      const payload: any = await target.json();
-      assert.equal(payload.id, link.split('/').at(-1));
+  const index = await json('public/scenarios/index.json');
+  assert(index.length >= 2);
+  for (const item of index) {
+    const scenario = await json(`public${item.href}.json`);
+    assert(scenario.projections.length >= 2);
+    for (const projection of scenario.projections) {
+      const list = (await (
+        await app.request(`http://localhost:8787${projection.collection}`, {}, { ASSETS })
+      ).json()) as any[];
+      const response = await app.request(projection.href, {}, { ASSETS });
+      assert.equal(response.status, 200);
+      const detail: any = await response.json();
+      assert.equal(detail.id, projection.id);
+      assert.deepEqual(
+        list.find((item) => item.id === projection.id),
+        detail,
+      );
+      const absent = await app.request(
+        projection.href.replace(projection.id, 'unknown-record'),
+        {},
+        { ASSETS },
+      );
+      assert.equal(absent.status, 404);
+      for (const link of projection.links) {
+        const target = await app.request(link, {}, { ASSETS });
+        assert.equal(target.status, 200, link);
+        const payload: any = await target.json();
+        assert.equal(payload.id, link.split('/').at(-1));
+      }
     }
   }
 });

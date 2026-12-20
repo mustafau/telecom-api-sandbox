@@ -40,9 +40,9 @@ Each operation chooses a declared successful status and supported media type. Ex
 
 Mutations return immutable examples. There is no shared mutable public dataset, webhook delivery, or domain-state simulation. Generic detail IDs select an example; seeded detail IDs select the named scenario record.
 
-## Synthetic scenario
+## Synthetic scenarios
 
-The fiber-outage graph links a party, customer, offering, product, service, access resource, trouble ticket, and restoration order. Each available API major gets its own validated projection. Broken links prevent that projection from being published as seeded data.
+Two linked graphs share one fictional household. The fulfilled-order graph records the completed purchase of Example Fiber 500. The fiber-outage graph later links the same party, customer, offering, product, and service to an access resource, trouble ticket, and restoration order. Each available API major gets its own validated projection. Shared routes keep one fixture and one published ID; later scenarios reuse that record when the IDs match. Broken links prevent that projection from being published as seeded data. A reused projection may still list links published by the first scenario.
 
 `PUBLIC_ORIGIN` sets the trusted origin embedded in links at build time; its default is `http://localhost:8787`. The request Host header does not modify those links. An authorized deployment must rebuild using its actual origin.
 

@@ -11,7 +11,7 @@ Anonymous demos and integration tests need repeatable linked records. Shared mut
 
 Return deterministic fixtures for public mutations without persisting changes or delivering notifications. Project one synthetic canonical scenario into separately validated API/major responses. Use stable seeded IDs and verify links. Support only implemented query semantics; currently these are declared offset/limit pagination. Private writes and domain state transitions remain future work requiring separate decisions and tests.
 
-See [scenario](../../scenarios/support-fiber-outage/canonical.json), [architecture](../architecture.md), and [roadmap](../roadmap.md).
+See [fiber-outage scenario](../../scenarios/support-fiber-outage/canonical.json), [fulfilled-order scenario](../../scenarios/fulfilled-order/canonical.json), [architecture](../architecture.md), and [roadmap](../roadmap.md).
 
 ## Alternatives considered
 
